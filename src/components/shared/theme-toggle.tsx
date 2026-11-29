@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
-import { GiSpiderMask } from "react-icons/gi";
+import { MdWatch } from "react-icons/md";
 import { IoManOutline } from "react-icons/io5";
 
 function subscribe(callback: () => void) {
@@ -49,7 +49,7 @@ export function ThemeToggle() {
       {isDark ? (
         <IoManOutline className="h-5 w-5 cursor-pointer" />
       ) : (
-        <GiSpiderMask className="h-5 w-5 text-red-500 cursor-pointer" />
+        <MdWatch className="h-5 w-5 text-red-500 cursor-pointer" />
       )}
     </Button>
   );

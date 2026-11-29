@@ -5,7 +5,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { SocialLinks } from "@/components/shared/social-links";
 import Avatar from "@/assets/thah.webp";
-import Spiderman from "@/assets/spiderman.png";
+import Armorhero from "@/assets/armor.png";
 
 export function HeroSection() {
   return (
@@ -25,8 +25,8 @@ export function HeroSection() {
             />
             {/* Ảnh dark mode (Spiderman) */}
             <Image
-              src={Spiderman} // TODO: đổi link ảnh spiderman
-              alt={`${personalData.name} - Spiderman`}
+              src={Armorhero} // TODO: đổi link ảnh spiderman
+              alt={`${personalData.name} - Armor Hero`}
               fill
               priority
               sizes="(min-width: 768px) 448px, (min-width: 640px) 288px, 224px"

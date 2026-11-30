@@ -11,7 +11,8 @@ export const siteConfig = {
     email: "ndt.ducthanh04@gmail.com",
     instagram: "https://www.instagram.com/_thahnd_",
     facebook: "https://www.facebook.com/nguyen.duc.thanh.0810",
-    line: "https://line.me/ti/p/JhHWg2jK9M"
+    line: "https://line.me/ti/p/JhHWg2jK9M",
+    dyu: "https://www.dyu.edu.tw/"
   },
   navItems: [
     { label: "Home", href: "/", targetId: "hero" },

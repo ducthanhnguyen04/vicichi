@@ -1,11 +1,9 @@
 import Link from "next/link";
-import Image from "next/image";
 import { personalData } from "@/data/personal";
 import { buttonVariants } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { SocialLinks } from "@/components/shared/social-links";
-import Avatar from "@/assets/thah.webp";
-import Armorhero from "@/assets/armor.png";
+import { HeroAvatar } from "@/components/shared/hero-avatar";
 
 export function HeroSection() {
   return (
@@ -13,26 +11,7 @@ export function HeroSection() {
       <div className="grid items-center gap-10 md:grid-cols-2 md:gap-8 lg:gap-12">
         {/* Ảnh: mobile hiện lên trên, desktop nằm bên phải */}
         <div className="order-1 flex justify-center md:order-2 md:justify-end">
-          <div className="relative aspect-square w-56 sm:w-72 md:w-full md:max-w-md">
-            {/* Ảnh light mode */}
-            <Image
-              src={Avatar} // TODO: đổi link ảnh light
-              alt={personalData.name}
-              fill
-              priority
-              sizes="(min-width: 768px) 448px, (min-width: 640px) 288px, 224px"
-              className="object-contain object-bottom dark:hidden"
-            />
-            {/* Ảnh dark mode (Spiderman) */}
-            <Image
-              src={Armorhero} // TODO: đổi link ảnh spiderman
-              alt={`${personalData.name} - Armor Hero`}
-              fill
-              priority
-              sizes="(min-width: 768px) 448px, (min-width: 640px) 288px, 224px"
-              className="hidden object-contain object-bottom dark:block"
-            />
-          </div>
+          <HeroAvatar name={personalData.name} />
         </div>
 
         {/* Nội dung: mobile hiện dưới ảnh, desktop nằm bên trái */}

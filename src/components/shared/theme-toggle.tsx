@@ -2,8 +2,8 @@
 
 import { useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
-import { MdWatch } from "react-icons/md";
-import { IoManOutline } from "react-icons/io5";
+import { FaRegMoon } from "react-icons/fa6";
+import { IoIosSunny } from "react-icons/io";
 
 function subscribe(callback: () => void) {
   const observer = new MutationObserver(callback);
@@ -47,9 +47,9 @@ export function ThemeToggle() {
       suppressHydrationWarning
     >
       {isDark ? (
-        <IoManOutline className="h-5 w-5 cursor-pointer" />
+        <IoIosSunny className="h-5 w-5 cursor-pointer" />
       ) : (
-        <MdWatch className="h-5 w-5 text-red-500 cursor-pointer" />
+        <FaRegMoon className="h-5 w-5 text-dark-500 cursor-pointer" />
       )}
     </Button>
   );

@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { FiArrowLeft, FiExternalLink, FiGithub } from "react-icons/fi";
 import { projectsData } from "@/data/projects";
 import { createMetadata } from "@/lib/metadata";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
+import { ProjectPreview } from "@/features/projects/components/project-preview";
 
 export function generateStaticParams() {
   return projectsData.map((project) => ({ slug: project.slug }));
@@ -41,34 +43,53 @@ export default async function ProjectDetailPage({
   }
 
   return (
-    <article className="space-y-6 py-12">
+    <article className="space-y-8 py-12">
       <Link
         href="/projects"
-        className="text-sm text-zinc-600 hover:underline dark:text-zinc-400"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-600 transition-colors hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
       >
-        ← Back to Projects
+        <FiArrowLeft className="h-4 w-4" />
+        <span>Back to Projects</span>
       </Link>
 
-      <div className="space-y-3">
-        <div className="flex items-center gap-3">
-          <h1 className="text-3xl font-bold tracking-tight">{project.title}</h1>
-          <span className="text-sm text-zinc-500">{project.year}</span>
+      <div className="space-y-4">
+        <div className="flex flex-wrap items-center gap-3">
+          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
+            {project.title}
+          </h1>
+          <span className="rounded-full border border-zinc-200 px-3 py-0.5 font-mono text-xs font-medium text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">
+            {project.year}
+          </span>
         </div>
-        <p className="text-lg text-zinc-600 dark:text-zinc-400">
+        <p className="max-w-3xl text-lg leading-relaxed text-zinc-600 dark:text-zinc-400">
           {project.description}
         </p>
       </div>
 
+      <div className="overflow-hidden rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80">
+        <ProjectPreview
+          image={project.image}
+          title={project.title}
+          priority
+          className="h-64 w-full sm:h-80"
+        />
+      </div>
+
       <div className="flex flex-wrap gap-2">
         {project.tags.map((tag) => (
-          <Badge key={tag}>{tag}</Badge>
+          <Badge key={tag} variant="outline" className="rounded-md px-2.5 py-1">
+            {tag}
+          </Badge>
         ))}
       </div>
 
       {project.longDescription ? (
-        <p className="max-w-3xl leading-relaxed text-zinc-700 dark:text-zinc-300">
-          {project.longDescription}
-        </p>
+        <div className="max-w-3xl space-y-2 border-t border-zinc-200/80 pt-6 dark:border-zinc-800/80">
+          <h2 className="text-base font-semibold">Overview</h2>
+          <p className="leading-relaxed text-zinc-700 dark:text-zinc-300">
+            {project.longDescription}
+          </p>
+        </div>
       ) : null}
 
       <div className="flex flex-wrap gap-3 pt-2">
@@ -79,7 +100,8 @@ export default async function ProjectDetailPage({
             rel="noopener noreferrer"
             className={buttonVariants({ variant: "primary" })}
           >
-            Live Demo
+            <FiExternalLink className="h-4 w-4" />
+            <span>Live Demo</span>
           </a>
         ) : null}
         {project.githubUrl ? (
@@ -89,7 +111,8 @@ export default async function ProjectDetailPage({
             rel="noopener noreferrer"
             className={buttonVariants({ variant: "outline" })}
           >
-            Source Code
+            <FiGithub className="h-4 w-4" />
+            <span>Source Code</span>
           </a>
         ) : null}
       </div>

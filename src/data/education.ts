@@ -1,13 +1,28 @@
 import type { Education } from "@/types/experience";
+import DayehLogo from "@/assets/Dayeh_University_Seal.svg.webp";
+import DaiNamLogo from "@/assets/Logo-DH-Dai-Nam.webp";
 
 export const educationData: Education[] = [
   {
     id: "edu-1",
-    degree: "B.S. in Computer Science",
-    institution: "University of Technology",
+    degree: "Information Technology",
+    institution: "Dai Nam University",
+    institutionUrl: "https://dainam.edu.vn/",
+    logo: DaiNamLogo,
     location: "Vietnam",
-    startDate: "2019",
-    endDate: "2023",
-    description: "Focused on software engineering, algorithms, and web systems.",
+    startDate: "2022",
+    endDate: "2025",
+    description: "",
+  },
+  {
+    id: "edu-2",
+    degree: "Computer Science",
+    institution: "Dayeh University",
+    institutionUrl: "https://www.dyu.edu.tw/",
+    logo: DayehLogo,
+    location: "Taiwan",
+    startDate: "2025",
+    endDate: "Currently",
+    description: "",
   },
 ];
